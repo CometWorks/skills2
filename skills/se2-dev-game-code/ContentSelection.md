@@ -9,8 +9,8 @@ repository so definition changes can be reviewed and diffed across game versions
 [SKILL.md](SKILL.md#local-versioning-of-decompiled-sources)). Copying the binary assets
 would put tens of gigabytes of opaque blobs into that history and make the diffs useless.
 
-The reduction is drastic. In 2.4.0.77 roughly **51 GB of game content becomes ~88 MB**
-across ~17,600 files — about 0.17%, and all of it reviewable text.
+The reduction is drastic. In 4.1.1.84 roughly **56 GB of game content becomes ~61 MB**
+across ~20,800 files — about 0.11%, and all of it reviewable text.
 
 ## Copied
 

@@ -2184,7 +2184,7 @@ class CSharpIndexer:
         self.declared_constructors: Dict[str, Set[tuple]] = {}
 
         # Number of parallel workers (2x CPU cores)
-        self.num_workers = cpu_count() * 2
+        self.num_workers = min(61, max(1, cpu_count() * 2))  # Windows multiprocessing caps a Pool at 61 workers
 
     @staticmethod
     def _create_batches(files: List[Path], batch_size: int) -> List[List[Path]]:
