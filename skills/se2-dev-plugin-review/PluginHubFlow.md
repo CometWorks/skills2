@@ -46,7 +46,7 @@ Trace what Pulsar Modern actually installs and compiles, not just what the XML s
 - `Reference="true"` copies the asset into the plugin's bin folder and passes it, or every managed DLL at the top level of a folder asset, to the compiler as a reference. Treat it like a committed binary in the compile closure: establish what it is, where it comes from, and why it is needed.
 - `Sha256` is verified only for single-file assets, from the repository or a URL. A missing `Sha256` is just a log warning, and folder assets are never hashed. A `Url` asset is content outside the pinned source, so require a `Sha256`, a stable versioned URL, and provenance for what it downloads.
 - `Extract="true"` unpacks an archive asset. Audit the archive's contents, not just its name.
-- Assets and the plugin itself can be restricted with `Runtimes` and `Platforms`. Check which assets each platform actually receives.
+- Assets and the plugin itself can be restricted with `Runtimes` and `Platforms`. Check which assets each platform actually receives, and check every restriction against the code, as [Platform and runtime restrictions](ReviewPolicy.md#platform-and-runtime-restrictions) says.
 - Each `AlternateVersions/Version` can name its own `Repo` and `Commit`. A player can select it, so a different repository there is a separate source to review.
 - Resolve `DependencyIds` far enough to establish what is installed and loaded together.
 
