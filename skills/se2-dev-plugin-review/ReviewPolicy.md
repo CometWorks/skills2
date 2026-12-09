@@ -46,6 +46,30 @@ Ask what information or action a vanilla player could obtain in the same situati
 - Prefer direct, boring code. Flag needless complexity only when it increases audit cost, bug risk, or compatibility risk; omit taste-only feedback.
 - Swallowed exceptions are acceptable only for narrowly understood, genuinely optional behavior. Otherwise preserve enough context to diagnose failure.
 
+## Platform and runtime restrictions
+
+A plugin may only be kept off a platform or runtime for a reason its code shows. The manifest sets the limits with `<Runtimes>` and `<Platforms>`, and `<Asset>` and `<NuGetReferences>/<PackageReference>` entries take the same two names as attributes. Pulsar checks them in `Tools.IsSupportedEnvironment` (`Shared/Tools.cs`): values are split on `;` or `,` and compared case-insensitively, and an omitted or empty field matches everything. Pulsar Modern reports these values:
+
+| Field | Value | Reported on |
+| --- | --- | --- |
+| `Runtimes` | `CoreCLR` | SE2 on .NET 10, the only runtime Pulsar Modern runs on |
+| `Platforms` | `Windows` | native Windows |
+| `Platforms` | `Linux` | native Linux |
+| `Platforms` | `Proton` | Wine or Proton, reported instead of `Windows` |
+
+Any other value matches nothing. `<Runtimes>CoreCLR</Runtimes>` is redundant but harmless; a `<Runtimes>` list without `CoreCLR` means the plugin never loads. `<Platforms>Windows</Platforms>` also leaves out Proton players, so ask whether that was intended.
+
+For every `<Platforms>` restriction in a new or changed manifest, find what in the code needs it:
+
+- `Windows` only, or `Windows` and `Proton`: P/Invoke into Windows DLLs, a Windows-only native library or SDK, COM, the registry, or Windows Forms and WPF types.
+- `Linux` only: Linux syscalls or native libraries, or a plugin that exists to fix something on Linux.
+
+When nothing in the code needs the restriction, question it in the review and ask the author to widen or drop the field. When a small, contained change would remove the blocker, suggest it: `Path.Combine` instead of hard-coded `\` separators, `Singleton<VRageCore>.Instance.AppDataPath` instead of a Windows profile path, or an `#if LINUX` branch (Pulsar defines `LINUX` for every plugin it compiles on Linux). Do not ask for a port that means a large rewrite, a replacement library that is incomplete or unproven in Space Engineers 2, or native code the author would have to build and maintain for another platform. In those cases accept the restriction and say why.
+
+Example the review questions: `<Platforms>Windows</Platforms>` on a plugin whose code is Harmony patches on UI classes, `System.IO` calls and game APIs. Nothing there needs Windows, so ask the author to drop the field, or name the code that needs it.
+
+Example the review accepts: `<Platforms>Windows;Proton</Platforms>` on a plugin that reads raw input through `[DllImport("user32.dll")]` calls and has no Linux code path. Writing that input path for Linux is new work, not a swap, so the restriction stands.
+
 ## Evidence and stopping rules
 
 - Distinguish `verified`, `not present in the reviewed scope`, `not run`, and `unable to verify`.
