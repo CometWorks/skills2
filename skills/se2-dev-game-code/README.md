@@ -52,7 +52,7 @@ Located in `Data/CodeIndex/` after preparation:
 | `interface_usages.csv` | Interface usages |
 | `class_declarations.csv` | Class declarations |
 | `class_usages.csv` | Class usages |
-| `struct_declarations.csv` | Struct declarations |
+| `struct_declarations.csv` | Struct declarations, including `record struct` |
 | `struct_usages.csv` | Struct usages |
 | `enum_declarations.csv` | Enum declarations |
 | `enum_usages.csv` | Enum usages |
