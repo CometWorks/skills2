@@ -18,7 +18,7 @@ uv run search_game_code.py class declaration CubeGridComponent
 
 | Category | What It Searches |
 |----------|-----------------|
-| `class` | Class declarations and usages |
+| `class` | Class declarations and usages, including `record` and `record class` |
 | `interface` | Interface declarations and usages |
 | `struct` | Struct declarations and usages, including `record struct` |
 | `enum` | Enum declarations and usages |

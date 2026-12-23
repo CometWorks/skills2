@@ -259,41 +259,50 @@ class InterfaceImplementationEntry:
 
 **Pass 1:** Collect all declarations
 - Builds sets of declared types for each category
-- Extracts hierarchy relationships from base lists
 - No usage detection yet
 
 **Pass 2:** Collect usages
 - Uses shared declaration sets from Pass 1
 - Identifies identifier usages by checking against known declarations
 - Skips declaration contexts
+- Extracts hierarchy relationships from base lists
 
 ### Hierarchy Extraction Logic
 
-**In `_process_class()` and `_process_struct()`:**
-1. Look for `base_list` child node
-2. Extract all type names from base list
-3. Check first item against `declared_interfaces` (from pass 1)
-4. If first item is not an interface → it's a base class (classes only)
-5. Create `ClassHierarchyEntry` for base class relationship
-6. Remaining items (or all if first was interface) are interfaces
-7. Collect interfaces into `InterfaceImplementationEntry`
+`_process_type_hierarchy()` runs in pass 2, when `declared_interfaces` covers the whole
+tree. It reads the type names from the `base_list` child node.
 
-**In `_process_interface()`:**
-1. Look for `base_list` child node
-2. All items in the list are parent interfaces
-3. Create `InterfaceHierarchyEntry` for each parent
+**Classes, `record` and `record class`:**
+1. Look up the first base in `declared_interfaces`
+2. If it is not there, it is the base class. Otherwise the base class is `System.Object`
+3. Always create a `ClassHierarchyEntry`, so root classes are listed too
+4. Collect the remaining bases into an `InterfaceImplementationEntry`
+
+**Structs and `record struct`:**
+1. Every base is an interface, so no `ClassHierarchyEntry` is created
+2. Collect the bases into an `InterfaceImplementationEntry`; without bases there is no row
+
+**Interfaces:**
+1. Create an `InterfaceHierarchyEntry` for each base
+2. A root interface gets one row with an empty parent
+
+### Parse Error Recovery
+
+Some decompiled files contain code the C# grammar cannot parse. For these,
+`_recover_from_parse_errors()` finds the type declarations with a text scan
+(`_scan_declarations()`). It adds the types the syntax tree lost, corrects line ranges
+and assigns members to the type that contains them.
 
 ### Type Resolution
 
-- Uses `declared_interfaces` and `declared_classes` sets from pass 1
-- Checks if type name exists in `declared_interfaces` to identify it
-- Uses namespace context to resolve unqualified names
-- Falls back to naming convention (I-prefix) as heuristic if needed
+- Looks up the name in the declared interfaces, classes and structs from pass 1
+- Picks the namespace the way C# does: the current one, the enclosing ones, then the file's `using` directives
+- Keeps the bare name when the type is not declared in the indexed code, such as BCL types
 
 ### Generic Type Handling
 
-- Strips generic parameters: `List<T>` becomes `List`
-- Stores only the base type name in hierarchy entries
+- Strips the type arguments only for lookups: `List<T>` is looked up as `List`
+- Keeps the type arguments of base types in the hierarchy entries: `Page<AccessorsModel>`
 
 ### Tree Generation
 
