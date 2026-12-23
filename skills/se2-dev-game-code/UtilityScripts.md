@@ -2,6 +2,7 @@ Catalog of utility scripts:
 
 - `uv run search_game_code.py [options] <category> <symbol_type> <patterns...>` - Search the code index (run with no args for full help)
 - `uv run index_code.py <source_root_path> <output_directory>` - Rebuild the code index
+- `uv run test_index_code.py` - Unit tests of the code indexer, no preparation needed
 - `uv run check_index.py [--content] <CodeIndex>` - Report whether the code (or content) index is complete; exit 0 ok, 2 missing or broken. Preparation uses it to decide whether re-indexing is needed
 - `hierarchy_tree.py` - Helper module for generating hierarchy tree text files (used by the indexer)
 - `uv run copy_content.py <GameRoot>/GameData/Vanilla/Content` - Copy game content files (used by the preparation script)
