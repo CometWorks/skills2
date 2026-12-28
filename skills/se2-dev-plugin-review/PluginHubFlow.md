@@ -12,7 +12,7 @@ python3 scripts/prepare_review.py <PR-URL>
 
 Use `--output <directory>` only when the default `~/.se2-dev/reviews/StarCpt-PluginHub-SE2-pr-<number>` location is unsuitable. The script:
 
-1. Validates that the PR belongs to `StarCpt/PluginHub-SE2`.
+1. Validates that the PR belongs to `CometWorks/se2-pulsar-hub`.
 2. Fetches PR base/head SHAs and changed `Plugins/*.xml` files through GitHub.
 3. Parses complete base/head XML manifests, including every `<Asset>` element's attributes.
 4. Checks the `xsi:type`: `GitHubPlugin`, or `ModPlugin` beneath `Plugins/Mods/` with a numeric Workshop `<Id>`. A `ModPlugin` gets `review_type: workshop_mod` with its `workshop_id`, `hidden` and `dependencies`, and no source checkout.

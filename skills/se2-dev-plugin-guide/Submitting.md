@@ -1,6 +1,6 @@
 # Submit to PluginHub-SE2
 
-Plugins are listed on [StarCpt/PluginHub-SE2](https://github.com/StarCpt/PluginHub-SE2).
+Plugins are listed on [CometWorks/se2-pulsar-hub](https://github.com/CometWorks/se2-pulsar-hub).
 
 1. Make your repository public. You can develop in a private one, but the review needs public code.
 2. Commit and push the release, and put its full hash into `Commit`.
