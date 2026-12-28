@@ -21,7 +21,7 @@ from _review_common import (
 class PrepareReviewTests(unittest.TestCase):
     def test_supported_pr(self):
         self.assertEqual(
-            parse_pr_url("https://github.com/starcpt/pluginhub-se2/pull/16"),
+            parse_pr_url("https://github.com/cometworks/se2-pulsar-hub/pull/16"),
             ("CometWorks/se2-pulsar-hub", 16),
         )
 
