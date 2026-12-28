@@ -20,8 +20,8 @@ class PostReviewTests(unittest.TestCase):
             json.dumps(
                 {
                     "schema_version": 1,
-                    "pr_url": "https://github.com/StarCpt/PluginHub-SE2/pull/1",
-                    "hub_repo": "StarCpt/PluginHub-SE2",
+                    "pr_url": "https://github.com/CometWorks/se2-pulsar-hub/pull/1",
+                    "hub_repo": "CometWorks/se2-pulsar-hub",
                     "pr_number": 1,
                     "hub_head_sha": "a" * 40,
                 }
@@ -37,7 +37,7 @@ class PostReviewTests(unittest.TestCase):
         stale_pr = {
             "head": {"sha": "b" * 40},
             "state": "open",
-            "html_url": "https://github.com/StarCpt/PluginHub-SE2/pull/1",
+            "html_url": "https://github.com/CometWorks/se2-pulsar-hub/pull/1",
         }
         with patch("post_review.gh_json", return_value=stale_pr):
             with self.assertRaises(ReviewError):
@@ -70,14 +70,14 @@ class PostReviewTests(unittest.TestCase):
             return {
                 "head": {"sha": "a" * 40},
                 "state": "open",
-                "html_url": "https://github.com/StarCpt/PluginHub-SE2/pull/1",
+                "html_url": "https://github.com/CometWorks/se2-pulsar-hub/pull/1",
             }
 
         comments = [
             {
                 "user": {"login": "reviewer"},
                 "body": "Exact preview\n",
-                "html_url": "https://github.com/StarCpt/PluginHub-SE2/pull/1#issuecomment-1",
+                "html_url": "https://github.com/CometWorks/se2-pulsar-hub/pull/1#issuecomment-1",
             }
         ]
         with patch("post_review.gh_json", side_effect=api), patch(
@@ -86,7 +86,7 @@ class PostReviewTests(unittest.TestCase):
             result = post_review(review, body)
         self.assertEqual(
             result,
-            "Already posted: https://github.com/StarCpt/PluginHub-SE2/pull/1#issuecomment-1",
+            "Already posted: https://github.com/CometWorks/se2-pulsar-hub/pull/1#issuecomment-1",
         )
 
 

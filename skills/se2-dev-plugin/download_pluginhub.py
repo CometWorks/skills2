@@ -18,7 +18,7 @@ from git_utils import clone_or_update, get_head_commit
 from plugin_paths import ensure_base_dir, resolve_pluginhub_dir
 from plugin_registry import update_pluginhub
 
-REPO_URL = "https://github.com/StarCpt/PluginHub-SE2"
+REPO_URL = "https://github.com/CometWorks/se2-pulsar-hub"
 REPO_GIT_URL = f"{REPO_URL}.git"
 
 

@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
-HUB = "StarCpt/PluginHub-SE2"
+HUB = "CometWorks/se2-pulsar-hub"
 XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
 REPO_ID = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 PACKAGE_FILES = {

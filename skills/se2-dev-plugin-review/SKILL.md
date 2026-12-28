@@ -1,12 +1,12 @@
 ---
 name: se2-dev-plugin-review
-description: Review a plugin PR in StarCpt/PluginHub-SE2 for Space Engineers 2. Deterministically derives the target repository and exact source commit range from the hub manifest, produces an evidence-backed review preview, and posts it after confirmation.
+description: Review a plugin PR in CometWorks/se2-pulsar-hub for Space Engineers 2. Deterministically derives the target repository and exact source commit range from the hub manifest, produces an evidence-backed review preview, and posts it after confirmation.
 license: AGPL-3.0
 ---
 
 # Space Engineers 2 Plugin Review
 
-**Applies only to Space Engineers 2 and its plugin registry, [StarCpt/PluginHub-SE2](https://github.com/StarCpt/PluginHub-SE2).**
+**Applies only to Space Engineers 2 and its plugin registry, [CometWorks/se2-pulsar-hub](https://github.com/CometWorks/se2-pulsar-hub).**
 
 One PluginHub-SE2 PR URL is the complete input. Do not ask the user for the target repository or commit range; derive them from the changed registry manifest with the supplied script.
 
@@ -14,11 +14,11 @@ The preparation and posting scripts require Python 3.11+, Git, and authenticated
 
 Example:
 
-`Use se2-dev-plugin-review on https://github.com/StarCpt/PluginHub-SE2/pull/16`
+`Use se2-dev-plugin-review on https://github.com/CometWorks/se2-pulsar-hub/pull/16`
 
 ## Preparation
 
-Read the [PluginHub-SE2 flow](PluginHubFlow.md), then run `scripts/prepare_review.py <PR-URL>`. The script rejects any repository other than `StarCpt/PluginHub-SE2`, including lookalikes.
+Read the [PluginHub-SE2 flow](PluginHubFlow.md), then run `scripts/prepare_review.py <PR-URL>`. The script rejects any repository other than `CometWorks/se2-pulsar-hub`, including lookalikes.
 
 It saves exact hub metadata, base/head manifests, resolved source SHAs, a pinned source checkout, either a direct version diff or a full-tree inventory, and a check of every manifest `<Asset>` under `~/.se2-dev/reviews/` by default. Treat `review.json` as authoritative routing data; do not infer or rewrite its repository, review type, or SHA range.
 

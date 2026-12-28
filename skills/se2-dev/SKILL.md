@@ -37,7 +37,7 @@ the **game client**.
 | | Game client |
 |---|---|
 | **Loader** | [Pulsar](https://github.com/SpaceGT/Pulsar) (installed via [Pulsar-Installer](https://github.com/StarCpt/Pulsar-Installer)) |
-| **Registry** | [PluginHub-SE2](https://github.com/StarCpt/PluginHub-SE2/) |
+| **Registry** | [PluginHub-SE2](https://github.com/CometWorks/se2-pulsar-hub/) |
 | **Admin UI** | in-game config dialog |
 | **Skill** | `se2-dev-plugin` |
 

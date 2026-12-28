@@ -22,7 +22,7 @@ class PrepareReviewTests(unittest.TestCase):
     def test_supported_pr(self):
         self.assertEqual(
             parse_pr_url("https://github.com/starcpt/pluginhub-se2/pull/16"),
-            ("StarCpt/PluginHub-SE2", 16),
+            ("CometWorks/se2-pulsar-hub", 16),
         )
 
     def test_rejects_lookalike_hub(self):
@@ -31,7 +31,7 @@ class PrepareReviewTests(unittest.TestCase):
 
     def test_rejects_se1_hub(self):
         with self.assertRaises(ReviewError):
-            parse_pr_url("https://github.com/StarCpt/PluginHub/pull/187")
+            parse_pr_url("https://github.com/CometWorks/se1-pulsar-hub/pull/187")
 
     def test_manifest_fields(self):
         manifest = parse_manifest(
