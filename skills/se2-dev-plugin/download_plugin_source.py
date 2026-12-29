@@ -14,12 +14,12 @@ The download folder is determined by (in priority order):
 
 Each plugin is cloned into its own Data/Sources/<RepoName>/ subdirectory
 with `git clone` and checked out (detached) at the commit recorded in the
-PluginHub-SE2 XML. Re-running this script re-clones a plugin whose local copy
+Pulsar Hub XML. Re-running this script re-clones a plugin whose local copy
 is not at that commit. If `git` is not available on PATH the script falls
 back to downloading a ZIP archive of that commit.
 
 Regardless of the method, the download is recorded in `Data/plugins.json`,
-with both the commit registered in PluginHub and the commit actually
+with both the commit registered in Pulsar Hub and the commit actually
 checked out locally.
 
 A plugin already present at its registered commit is left as it is: the
@@ -105,7 +105,7 @@ def find_plugin(search_term: str) -> dict:
     """Find a plugin by ID, name, or partial match."""
     plugins_dir = _plugins_dir()
     if not plugins_dir.exists():
-        print(f"PluginHub-SE2 not found at {plugins_dir.parent}", file=sys.stderr)
+        print(f"Pulsar Hub not found at {plugins_dir.parent}", file=sys.stderr)
         print("Run: uv run download_pluginhub.py", file=sys.stderr)
         return None
 

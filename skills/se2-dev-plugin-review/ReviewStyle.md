@@ -2,15 +2,15 @@
 
 Use the evidence-led review style established by Viktor Ferenczi's plugin hub reviews. These are style and provenance exemplars, not reusable conclusions:
 
-- [PluginHub-SE2 #15 review](https://github.com/CometWorks/se2-pulsar-hub/pull/15#pullrequestreview-5485809705): short bump review with exact range, a manifest fix traced to Pulsar's zip-path matching, the security delta, and a hub-path load test with versions.
+- [Pulsar Hub #15 review](https://github.com/CometWorks/se2-pulsar-hub/pull/15#pullrequestreview-5485809705): short bump review with exact range, a manifest fix traced to Pulsar's zip-path matching, the security delta, and a hub-path load test with versions.
 
-The rest are from the Space Engineers 1 PluginHub, which uses the same Pulsar loader and the same evidence standard. Their game-specific content does not apply to SE2:
+The rest are from the Space Engineers 1 Pulsar Hub, which uses the same Pulsar loader and the same evidence standard. Their game-specific content does not apply to SE2:
 
-- [PluginHub #190 review](https://github.com/CometWorks/se1-pulsar-hub/pull/190#pullrequestreview-5148515134): new-plugin manifest, security, loader compilation, decompiled-game verification, and cross-plugin compatibility.
-- [PluginHub #175 review](https://github.com/CometWorks/se1-pulsar-hub/pull/175#pullrequestreview-5123575330): repository reachability, network/privacy disclosure, dependency licensing, performance, and maintainer questions.
-- [PluginHub #177 initial review](https://github.com/CometWorks/se1-pulsar-hub/pull/177#pullrequestreview-5123542554): multiple manifests, native-binary authentication, current-loader behavior, upstream source licensing, and per-plugin recommendations.
-- [PluginHub #177 re-review](https://github.com/CometWorks/se1-pulsar-hub/pull/177#pullrequestreview-5127408225): fresh pins, prior-finding disposition, asset re-verification, and explicit runtime-test gaps.
-- [PluginHub #187 bump review](https://github.com/CometWorks/se1-pulsar-hub/pull/187#pullrequestreview-5127210828): exact old/new range, delta size, preservation of prior security conditions, loader-real compilation, and non-blocking residual risks.
+- [Pulsar Hub #190 review](https://github.com/CometWorks/se1-pulsar-hub/pull/190#pullrequestreview-5148515134): new-plugin manifest, security, loader compilation, decompiled-game verification, and cross-plugin compatibility.
+- [Pulsar Hub #175 review](https://github.com/CometWorks/se1-pulsar-hub/pull/175#pullrequestreview-5123575330): repository reachability, network/privacy disclosure, dependency licensing, performance, and maintainer questions.
+- [Pulsar Hub #177 initial review](https://github.com/CometWorks/se1-pulsar-hub/pull/177#pullrequestreview-5123542554): multiple manifests, native-binary authentication, current-loader behavior, upstream source licensing, and per-plugin recommendations.
+- [Pulsar Hub #177 re-review](https://github.com/CometWorks/se1-pulsar-hub/pull/177#pullrequestreview-5127408225): fresh pins, prior-finding disposition, asset re-verification, and explicit runtime-test gaps.
+- [Pulsar Hub #187 bump review](https://github.com/CometWorks/se1-pulsar-hub/pull/187#pullrequestreview-5127210828): exact old/new range, delta size, preservation of prior security conditions, loader-real compilation, and non-blocking residual risks.
 
 Do not impersonate Viktor, attribute the review to him, or copy his conclusions. Reproduce the evidentiary standard and readable structure using facts independently verified for the current PR.
 

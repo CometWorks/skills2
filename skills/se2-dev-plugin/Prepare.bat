@@ -74,8 +74,8 @@ if not exist Data\Sources (
     if !ERRORLEVEL! NEQ 0 goto failed
 )
 
-REM 8. Download / refresh the PluginHub-SE2 registry clone
-echo Downloading PluginHub-SE2 registry
+REM 8. Download / refresh the Pulsar Hub registry clone
+echo Downloading Pulsar Hub registry
 uv run download_pluginhub.py
 if %ERRORLEVEL% NEQ 0 goto failed
 

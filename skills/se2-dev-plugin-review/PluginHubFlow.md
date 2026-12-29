@@ -1,6 +1,6 @@
-# PluginHub-SE2 Flow
+# Pulsar Hub Flow
 
-PluginHub-SE2 registers Space Engineers 2 client plugins for [Pulsar](https://github.com/SpaceGT/Pulsar). Pulsar Modern downloads the pinned GitHub commit and compiles it with Roslyn on the player's machine, so what ships is what the pinned source says, plus whatever the manifest's assets and NuGet packages bring in.
+Pulsar Hub registers Space Engineers 2 client plugins for [Pulsar](https://github.com/SpaceGT/Pulsar). Pulsar Modern downloads the pinned GitHub commit and compiles it with Roslyn on the player's machine, so what ships is what the pinned source says, plus whatever the manifest's assets and NuGet packages bring in.
 
 ## Deterministic preparation
 

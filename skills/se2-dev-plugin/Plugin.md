@@ -35,7 +35,7 @@ Building the project:
 - If you need to build the code, then invoke `dotnet build`.
 - Never run verbose builds because they give too much output. Use `Echo` instead print variable values from the build process as/if required.
 
-You can search existing plugins in the `Plugins` subfolder of the PluginHub-SE2 clone.
+You can search existing plugins in the `Plugins` subfolder of the Pulsar Hub clone.
 `download_pluginhub.py` puts that clone at `Data\PluginHub-SE2` within the skill
 directory — run it first to create or update the clone. Each plugin is registered
 with an XML file. The plugin's GitHub repository ID is defined in `<RepoId>`

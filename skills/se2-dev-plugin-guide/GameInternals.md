@@ -9,7 +9,7 @@ SE2 is in early access and Keen documents little of its code, so you read the co
   [ILSpy](https://github.com/icsharpcode/ILSpy), dnSpyEx or Rider's decompiler.
 - **Handbook.** `se2-dev-game-book` explains how the game works, by subsystem. It is distributed separately;
   if installed, read it before searching the code. The code wins where the two disagree.
-- **Other plugins.** Every plugin on PluginHub-SE2 is open source. Find similar ones in the
+- **Other plugins.** Every plugin on Pulsar Hub is open source. Find similar ones in the
   [plugin list](https://cometworks.github.io/plugins/se2/) and read how they do it. The
   [`se2-dev-plugin`](../se2-dev-plugin/SKILL.md) skill downloads and indexes them for search
   ([OtherPluginsAsExamples.md](../se2-dev-plugin/OtherPluginsAsExamples.md)).

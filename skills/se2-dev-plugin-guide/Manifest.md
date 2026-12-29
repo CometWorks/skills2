@@ -1,6 +1,6 @@
 # Fill the manifest XML
 
-The manifest tells PluginHub-SE2 and Pulsar where your code is and how to build it. The template ships it in
+The manifest tells Pulsar Hub and Pulsar where your code is and how to build it. The template ships it in
 the repository root as `ClientPluginTemplate.xml`, renamed by `setup.py`.
 
 ```xml

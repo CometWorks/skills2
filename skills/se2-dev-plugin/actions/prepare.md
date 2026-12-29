@@ -76,7 +76,7 @@ The preparation script:
 - Pre-creates the `Data/Sources/` folder where each plugin will later be
   cloned into its own `Data/Sources/<RepoName>/` subdirectory
 - On Windows, downloads and installs required tools (`busybox.exe`)
-- `git clone`s the PluginHub-SE2 registry into `Data/PluginHub-SE2`
+- `git clone`s the Pulsar Hub registry into `Data/PluginHub-SE2`
   (refreshed with `git fetch` / `git reset` on subsequent runs, so a
   manual `git pull` works too)
 - Records the cloned commit in `Data/plugins.json`
@@ -86,5 +86,5 @@ Individual plugin sources are downloaded on demand by
 `download_plugin_source.py`, which `git clone`s each plugin from GitHub into
 `Data/Sources/<RepoName>/` (or the override set via
 `SE_PLUGIN_DOWNLOAD_FOLDER` / `plugin_download_folder:`), at the commit
-registered in PluginHub-SE2. Re-running it re-clones a plugin whose local copy
+registered in Pulsar Hub. Re-running it re-clones a plugin whose local copy
 is not at that commit.

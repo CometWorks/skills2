@@ -1,6 +1,6 @@
 ---
 name: se2-dev-plugin-guide
-description: Developer guide for Space Engineers 2 plugins - starting from the client plugin template, where to learn the game's internals, patching basics, testing locally with Pulsar's Modern flavor, how players' PCs differ, filling the hub manifest XML, submitting to PluginHub-SE2, and developing with AI coding agents. Use it to answer a plugin developer's process questions or to take a plugin from template to hub release.
+description: Developer guide for Space Engineers 2 plugins - starting from the client plugin template, where to learn the game's internals, patching basics, testing locally with Pulsar's Modern flavor, how players' PCs differ, filling the hub manifest XML, submitting to Pulsar Hub, and developing with AI coding agents. Use it to answer a plugin developer's process questions or to take a plugin from template to hub release.
 license: AGPL-3.0
 allowed-tools: Read
 ---
@@ -28,7 +28,7 @@ Read only the page the question needs:
 | Pulsar paths and options, dev folders, DLL deploy, profiles, debugging, Linux | [LocalTesting.md](LocalTesting.md) |
 | Why it works locally but fails for players | [LocalVsPlayers.md](LocalVsPlayers.md) |
 | The hub manifest XML, field by field | [Manifest.md](Manifest.md) |
-| Submitting to PluginHub-SE2, updates, registering a Workshop mod | [Submitting.md](Submitting.md) |
+| Submitting to Pulsar Hub, updates, registering a Workshop mod | [Submitting.md](Submitting.md) |
 | Using coding agents and these skills | [AiAgents.md](AiAgents.md) |
 | C# version, NuGet, data files, server plugins | [FAQ.md](FAQ.md) |
 
@@ -37,7 +37,7 @@ Read only the page the question needs:
 - One template: [client2-plugin-template](https://github.com/CometWorks/client2-plugin-template). SE2 has no
   dedicated server yet, so every plugin is a client plugin.
 - Loaded by [Pulsar](https://github.com/SpaceGT/Pulsar) 2.2.0 or newer through `Modern.exe` (`Modern.bin` on
-  Linux), listed on [PluginHub-SE2](https://github.com/CometWorks/se2-pulsar-hub).
+  Linux), listed on [Pulsar Hub](https://github.com/CometWorks/se2-pulsar-hub).
 - Players' PCs compile the plugin from its GitHub source at the manifest's `Commit`, with Roslyn and no
   MSBuild. Test the Release build through a Pulsar development folder before every release.
 - Never publish decompiled game code.

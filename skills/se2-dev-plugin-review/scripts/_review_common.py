@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare reproducible review artifacts from a PluginHub-SE2 PR."""
+"""Prepare reproducible review artifacts from a Pulsar Hub PR."""
 
 from __future__ import annotations
 

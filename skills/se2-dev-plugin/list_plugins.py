@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-List Plugins from PluginHub-SE2
+List Plugins from Pulsar Hub
 
-Lists all available plugins from the PluginHub-SE2 registry, showing which ones
+Lists all available plugins from the Pulsar Hub registry, showing which ones
 have their source code downloaded locally.
 
 Usage:
@@ -95,11 +95,11 @@ def parse_plugin_xml(xml_file: Path) -> dict:
 
 
 def load_all_plugins() -> list:
-    """Load all plugins from PluginHub-SE2."""
+    """Load all plugins from Pulsar Hub."""
     pluginhub_dir = resolve_pluginhub_dir()
     plugins_dir = pluginhub_dir / "Plugins"
     if not plugins_dir.exists():
-        print(f"PluginHub-SE2 not found at {pluginhub_dir}", file=sys.stderr)
+        print(f"Pulsar Hub not found at {pluginhub_dir}", file=sys.stderr)
         print("Run: uv run download_pluginhub.py", file=sys.stderr)
         return []
 
@@ -133,7 +133,7 @@ def load_all_plugins() -> list:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="List plugins from PluginHub-SE2")
+    parser = argparse.ArgumentParser(description="List plugins from Pulsar Hub")
     parser.add_argument("--local", action="store_true", help="Show only locally available plugins")
     parser.add_argument("--remote", action="store_true", help="Show only plugins not downloaded locally")
     parser.add_argument("--search", "-s", type=str, help="Search plugins by name or description")

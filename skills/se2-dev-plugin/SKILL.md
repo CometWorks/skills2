@@ -1,6 +1,6 @@
 ---
 name: se2-dev-plugin
-description: Plugin development for Space Engineers 2. Search plugin code from PluginHub-SE2 for examples and patterns.
+description: Plugin development for Space Engineers 2. Search plugin code from Pulsar Hub for examples and patterns.
 license: AGPL-3.0
 allowed-tools: Read, Bash(*Prepare.bat*), Bash(*Clean.bat*), Bash(*prepare.sh*), Bash(*clean.sh*), Bash(*run_prepare.sh*), Bash(*graphify_check.sh*), Bash(*GraphifyCheck.bat*), Bash(command -v graphify*), Bash(graphify*), Bash(*GRAPHIFY_MAX_GRAPH_BYTES*), Bash(*dotnet build*), Bash(*dotnet clean*), Bash(*uv run search_plugin_code.py *), Bash(*uv run index_plugin_code.py*), Bash(*uv run list_plugins.py*), Bash(*uv run download_plugin_source.py *), Bash(*uv run download_pluginhub.py*), Bash(*busybox* grep *), Bash(*busybox* find *), Bash(*busybox* cat *), Bash(*busybox* head *), Bash(*busybox* tail *), Bash(*busybox* ls*), Bash(*busybox* wc *), Bash(*busybox* sort *), Bash(*busybox* uniq *), Bash(*busybox* tree*), Bash(grep *), Bash(find *), Bash(cat *), Bash(head *), Bash(tail *), Bash(ls *), Bash(wc *), Bash(sort *), Bash(uniq *), Bash(tree *)
 ---
@@ -65,10 +65,10 @@ Progressive documentation for Harmony patching (start with basics, then read adv
 
 ## Plugin Distribution
 
-Plugins are released exclusively on the PluginHub-SE2. All plugins must be open source, since they are compiled on
-the player's machine from the GitHub source revision identified by its PluginHub-SE2 registration. Plugins are
+Plugins are released exclusively on the Pulsar Hub. All plugins must be open source, since they are compiled on
+the player's machine from the GitHub source revision identified by its Pulsar Hub registration. Plugins are
 reviewed for safety and security on submission, but only on a best effort basis, without any legal guarantees.
-Plugins are running native code and can do anything. To review a submission (or update) to PluginHub-SE2,
+Plugins are running native code and can do anything. To review a submission (or update) to Pulsar Hub,
 use the [se2-dev-plugin-review](../se2-dev-plugin-review/SKILL.md) skill.
 
 Use `se2-dev-game-code` to read the exact code you call or patch. If the `se2-dev-game-book`
@@ -79,11 +79,11 @@ without it, search the game code for that too.
 
 - [Pulsar](https://github.com/SpaceGT/Pulsar) Plugin loader for Space Engineers
 - [Pulsar Installer](https://github.com/StarCpt/Pulsar-Installer) Installer for Pulsar on Windows
-- [PluginHub-SE2](https://github.com/CometWorks/se2-pulsar-hub/) Public plugin registry for Pulsar
+- [Pulsar Hub](https://github.com/CometWorks/se2-pulsar-hub/) Public plugin registry for Pulsar
 
 ## Plugin Code Search
 
-Search the source code of plugins from PluginHub-SE2 for examples and patterns:
+Search the source code of plugins from Pulsar Hub for examples and patterns:
 
 ```bash
 # List available plugins
@@ -107,7 +107,7 @@ uv run search_plugin_code.py class usage Plugin --count
 uv run search_plugin_code.py class usage IPlugin --limit 20
 ```
 
-The PluginHub-SE2 contains descriptions of all available plugins. Download sources for plugins
+The Pulsar Hub contains descriptions of all available plugins. Download sources for plugins
 that may help with your task, then index and search them.
 
 ### Storage layout
@@ -118,7 +118,7 @@ created by the preparation script. It points to the per-user data folder —
 Everything downloaded by the skill is stored there so it survives across
 re-installs and `Clean.bat`/`clean.sh` runs.
 
-- `Data/PluginHub-SE2/` — `git clone` of the PluginHub-SE2 registry
+- `Data/PluginHub-SE2/` — `git clone` of the Pulsar Hub registry
   (refreshed in place by `download_pluginhub.py` / `git pull`)
 - `Data/Sources/` — pre-created by the preparation script; contains a per-plugin
   subfolder for every downloaded plugin
@@ -128,14 +128,14 @@ re-installs and `Clean.bat`/`clean.sh` runs.
 - `Data/CodeIndex/` — CSV indexes produced by
   `index_plugin_code.py` and consumed by `search_plugin_code.py`
 - `Data/plugins.json` — **registry**: records the upstream commit of the
-  PluginHub clone, the per-plugin download state (`downloaded_plugins` —
+  Pulsar Hub clone, the per-plugin download state (`downloaded_plugins` —
   `registered_commit` vs `downloaded_commit`, so you can tell when a local copy
   is out of date), the plugins that have been indexed (`indexed_plugins`),
-  and the full PluginHub-SE2 catalog (`available_plugins`).
+  and the full Pulsar Hub catalog (`available_plugins`).
 
 `download_plugin_source.py` requires `git` on `PATH` and clones each plugin
 into its own `Data/Sources/<RepoName>/` directory, checked out (detached) at the
-commit registered in PluginHub-SE2. Re-running it re-clones a plugin whose local
+commit registered in Pulsar Hub. Re-running it re-clones a plugin whose local
 copy is not at the registered commit. The commit hashes above are recorded in `plugins.json`.
 
 See [search action](./actions/search.md) for complete documentation.
