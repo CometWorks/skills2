@@ -39,7 +39,8 @@ Read only the page the question needs:
 - Loaded by [Pulsar](https://github.com/SpaceGT/Pulsar) 2.2.0 or newer through `Modern.exe` (`Modern.bin` on
   Linux), listed on [Pulsar Hub](https://github.com/CometWorks/se2-pulsar-hub).
 - Players' PCs compile the plugin from its GitHub source at the manifest's `Commit`, with Roslyn and no
-  MSBuild. Test the Release build through a Pulsar development folder before every release.
+  MSBuild by default. Project builds require `DotNetBuild` and `AllowDotNetBuilds`.
+  Test the Release build through a Pulsar development folder before every release.
 - Never publish decompiled game code.
 - Questions the guide doesn't answer: the [Pulsar Discord](https://discord.gg/z8ZczP2YZY).
 

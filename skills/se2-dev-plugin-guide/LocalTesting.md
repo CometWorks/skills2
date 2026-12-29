@@ -4,7 +4,7 @@
 
 Pulsar installs into `%AppData%\Pulsar` on Windows and `~/.config/Pulsar` on Linux. SE2 uses the `Modern`
 data folder there: Pulsar's log is `Modern/info.log`, profiles are in `Modern/Profiles`, the compiled plugin
-cache is in `Modern/GitHub` and `Modern/DevFolder`. A Pulsar update wipes the install folder except the data
+cache is in `Modern/Plugins/<hash>/`. Pulsar 2.5 saves sources in `Modern/sources.xml`. A Pulsar update wipes the install folder except the data
 folders, so keep nothing else there.
 
 Useful command-line options:
@@ -29,8 +29,10 @@ A Debug build has symbols with embedded source: attach your IDE's debugger to th
 breakpoints in your plugin and in the game. A Release build is exactly what players get. New dev folders
 build in Debug, so switch to Release before your final test.
 
-Pulsar compiles only the `.cs` files, tracked and untracked but not ignored, under `SourceDirectories`. It
-never runs MSBuild, so a project that builds in the IDE can still fail here. That is why this test matters.
+By default, Pulsar compiles the tracked and untracked `.cs` files under `SourceDirectories`,
+skipping ignored files. This bypasses MSBuild, so test the plugin in Pulsar even if the IDE build
+passes. A manifest can request a project build with `DotNetBuild`. That requires
+`AllowDotNetBuilds` in Pulsar's `config.xml`.
 
 ## Way 2: deploy the DLL from the IDE
 

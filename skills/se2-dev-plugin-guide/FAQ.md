@@ -1,7 +1,6 @@
 # FAQ
 
-**Which C# version can I use?** C# 14; Pulsar compiles with it. The template sets `LangVersion` to
-`latestmajor`.
+**Which C# version can I use?** Pulsar 2.5 compiles plugin sources with C# 15. Use syntax that your local SDK also supports.
 
 **Can I use NuGet packages?** Yes, `net10.0` compatible ones, declared in `NuGetReferences`.
 

@@ -33,7 +33,7 @@ the repository root as `ClientPluginTemplate.xml`, renamed by `setup.py`.
 | `Description` | no | Text of the details panel, up to 1000 characters. Indent it with the XML (the common indentation is removed), keep each paragraph on one line and separate paragraphs with a blank line. |
 | `Commit` | yes | Full commit hash of the release, lowercase. Pulsar downloads and compiles exactly this commit. |
 | `SourceDirectories` | no | Folders whose `.cs` files are compiled (case-sensitive). Without it every `.cs` file in the repository is compiled. |
-| `NuGetReferences` | no | `<PackageReference Include="Name" Version="1.2.3" />` for each package; they must support `net10.0`. Your `.csproj` references are not used. Don't add Harmony. |
+| `NuGetReferences` | no | `<PackageReference Include="Name" Version="1.2.3" />` for each package; they must support `net10.0`. Specify an exact version. Pulsar's source build skips wildcards and ignores `.csproj` references. Don't add Harmony. |
 | `Asset` | no | Files to put on disk: `<Asset Name="AssetFolder" Path="ClientPlugin/Assets/" />` copies a folder from the repository and makes Pulsar call your plugin's `LoadAssets(string folder)`. `Url` downloads a file (give its `Sha256`), `Extract="true"` unpacks an archive, `Placement="Bin"` puts it next to the DLL, `Reference="true"` compiles against a downloaded DLL. |
 | `DependencyIds` | no | `<Id>` of plugins that are enabled together with yours. |
 | `GroupId` | no | Plugins sharing it are mutually exclusive: enabling one disables the others. |
