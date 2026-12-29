@@ -1,5 +1,5 @@
 """
-Shared path resolution for plugin source downloads and the PluginHub-SE2 registry.
+Shared path resolution for plugin source downloads and the Pulsar Hub registry.
 
 `Data/` inside the skill folder is a junction (Windows) or symlink (Linux)
 to the per-user data folder created by the preparation script
@@ -84,7 +84,7 @@ def resolve_plugin_sources_dir() -> Path:
 
 def resolve_pluginhub_dir() -> Path:
     """
-    Return the directory that holds the local PluginHub-SE2 clone.
+    Return the directory that holds the local Pulsar Hub clone.
 
     This is always `{base}/PluginHub-SE2/` — it is not user-configurable so
     that the skill always knows where to find the registry regardless of

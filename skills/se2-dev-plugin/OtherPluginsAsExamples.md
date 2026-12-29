@@ -1,6 +1,6 @@
 # Looking at Other Plugins as Examples
 
-You can look into the source code of any other plugin registered on the `PluginHub-SE2` as examples, they are all open source.
+You can look into the source code of any other plugin registered on the `Pulsar Hub` as examples, they are all open source.
 
 ## Finding and Downloading Plugins
 
@@ -50,7 +50,7 @@ You can find the right plugins to look into by searching in the XML files in the
 They have `FriendlyName` and `Description` which should be enough to identify what they are about in most cases.
 The hidden `linux-compat` plugin (`CometWorks/linux-compat2`) is special (internal plugin), only use it if you want good examples for preloader patches.
 
-Each XML file corresponds to a plugin registered on the PluginHub-SE2. The `<RepoId>` (or if it is not present
+Each XML file corresponds to a plugin registered on the Pulsar Hub. The `<RepoId>` (or if it is not present
 then the `Id`) field will tell you the GitHub repository ID of the plugin. 
 
 ## Plugin Storage
@@ -69,7 +69,7 @@ You can override the sources directory by:
 The `download_plugin_source.py` script handles this automatically.
 
 Preparation requires `git` on `PATH`, so plugins are `git clone`d at the
-commit recorded in the PluginHub XML; re-running `download_plugin_source.py`
+commit recorded in the Pulsar Hub XML; re-running `download_plugin_source.py`
 re-clones a plugin when that commit changes. Both the listed and downloaded commit hashes are recorded in
 `Data\plugins.json` for later comparison.
 

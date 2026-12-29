@@ -134,7 +134,7 @@ Each skill searches different code:
 | What you need | Skill to use |
 |---------------|--------------|
 | Base game classes (CubeGridComponent, CharacterComponent, GameComponent, etc.) | `se2-dev-game-code` |
-| Plugin code from PluginHub-SE2 | `se2-dev-plugin` |
+| Plugin code from Pulsar Hub | `se2-dev-plugin` |
 
 If you're looking for examples of how others use game APIs, use `se2-dev-plugin`.
 If you need to understand the game's internal implementation, use `se2-dev-game-code`.

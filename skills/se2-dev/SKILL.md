@@ -1,6 +1,6 @@
 ---
 name: se2-dev
-description: High level overview of Space Engineers 2 related development. Start here to understand the ecosystem (game client, Pulsar, PluginHub-SE2) and to route to the right se2-dev-* skill for plugins, mods, and decompiled code/handbook reference.
+description: High level overview of Space Engineers 2 related development. Start here to understand the ecosystem (game client, Pulsar, Pulsar Hub) and to route to the right se2-dev-* skill for plugins, mods, and decompiled code/handbook reference.
 license: AGPL-3.0
 allowed-tools: Read
 ---
@@ -37,11 +37,11 @@ the **game client**.
 | | Game client |
 |---|---|
 | **Loader** | [Pulsar](https://github.com/SpaceGT/Pulsar) (installed via [Pulsar-Installer](https://github.com/StarCpt/Pulsar-Installer)) |
-| **Registry** | [PluginHub-SE2](https://github.com/CometWorks/se2-pulsar-hub/) |
+| **Registry** | [Pulsar Hub](https://github.com/CometWorks/se2-pulsar-hub/) |
 | **Admin UI** | in-game config dialog |
 | **Skill** | `se2-dev-plugin` |
 
-Pulsar lists and loads plugins from PluginHub-SE2 and compiles them from source on the
+Pulsar lists and loads plugins from Pulsar Hub and compiles them from source on the
 player's machine, pinned to the GitHub commit the registration names. Server-side plugin
 hosting (the SE1 Magnetar/Quasar stack) has no SE2 counterpart yet.
 
@@ -51,11 +51,11 @@ different API surface; SE1 plugins are not SE2 plugins.
 ## Skill map
 
 ### Authoring skills (write plugins)
-- **[se2-dev-plugin-guide](../se2-dev-plugin-guide/SKILL.md)** — Developer guide around the code: the template, where to learn the game, local testing with Pulsar, how players' PCs differ, the hub manifest XML, submitting to PluginHub-SE2, working with coding agents.
-- **[se2-dev-plugin](../se2-dev-plugin/SKILL.md)** — Plugin development (Harmony patching, transpilers, preloader, publicizer). Search plugin source downloaded from PluginHub-SE2.
+- **[se2-dev-plugin-guide](../se2-dev-plugin-guide/SKILL.md)** — Developer guide around the code: the template, where to learn the game, local testing with Pulsar, how players' PCs differ, the hub manifest XML, submitting to Pulsar Hub, working with coding agents.
+- **[se2-dev-plugin](../se2-dev-plugin/SKILL.md)** — Plugin development (Harmony patching, transpilers, preloader, publicizer). Search plugin source downloaded from Pulsar Hub.
 
 ### Review skill
-- **[se2-dev-plugin-review](../se2-dev-plugin-review/SKILL.md)** — Review a PluginHub-SE2 PR: derives the source repository and exact commit range from the hub manifest, audits it, and posts the review after confirmation.
+- **[se2-dev-plugin-review](../se2-dev-plugin-review/SKILL.md)** — Review a Pulsar Hub PR: derives the source repository and exact commit range from the hub manifest, audits it, and posts the review after confirmation.
 
 ### Reference skills (read/search the game internals)
 - **[se2-dev-game-code](../se2-dev-game-code/SKILL.md)** — Search the decompiled C# (and IL) of the game client, plus its textual `Content`. The exact code you call or patch, and the only reference when the handbook is not installed.
@@ -75,7 +75,7 @@ wants the Graphify graph, so the extra tooling never pollutes context during nor
 ## How to pick
 
 - **Writing or fixing a plugin?** → `se2-dev-plugin` + `se2-dev-game-code`, with `se2-dev-game-book` read first if installed.
-- **Reviewing a PluginHub-SE2 submission?** → `se2-dev-plugin-review` + `se2-dev-game-code`.
+- **Reviewing a Pulsar Hub submission?** → `se2-dev-plugin-review` + `se2-dev-game-code`.
 - **Need to understand how the game does X?** → `se2-dev-game-book` first if installed, then `se2-dev-game-code` to confirm the specifics. Without the book, `se2-dev-game-code` alone.
 - **Starting, testing or publishing a plugin, or a developer's process question?** → `se2-dev-plugin-guide`.
 - **Registering a client-side mod to Pulsar?** → `se2-dev-plugin-guide`, following its `Submitting.md`.

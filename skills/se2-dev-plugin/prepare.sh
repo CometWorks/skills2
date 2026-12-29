@@ -3,7 +3,7 @@
 # This is the POSIX counterpart of Prepare.bat (Windows).
 #
 # It sets up the Python environment, links the persistent Data folder, clones
-# the PluginHub-SE2 registry and indexes any already-downloaded plugin sources.
+# the Pulsar Hub registry and indexes any already-downloaded plugin sources.
 # All heavy lifting is done by the same cross-platform Python scripts used on
 # Windows.
 
@@ -41,8 +41,8 @@ log "Data Root: $DATA_ROOT"
 ensure_directory_link "Data" "$DATA_ROOT"
 mkdir -p Data/Sources
 
-# 3. Download / refresh the PluginHub-SE2 registry clone.
-log "Downloading PluginHub-SE2 registry"
+# 3. Download / refresh the Pulsar Hub registry clone.
+log "Downloading Pulsar Hub registry"
 uv run download_pluginhub.py
 
 # 4. Index any plugin sources already downloaded under Data/Sources.

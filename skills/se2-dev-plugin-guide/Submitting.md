@@ -1,4 +1,4 @@
-# Submit to PluginHub-SE2
+# Submit to Pulsar Hub
 
 Plugins are listed on [CometWorks/se2-pulsar-hub](https://github.com/CometWorks/se2-pulsar-hub).
 

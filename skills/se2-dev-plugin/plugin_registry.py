@@ -1,13 +1,13 @@
 """
 Plugin registry — manages `Data/plugins.json` within the skill directory.
 
-The registry lives next to the PluginHub-SE2 clone and the Sources folder
+The registry lives next to the Pulsar Hub clone and the Sources folder
 (see plugin_paths.resolve_registry_path) and records:
 
-* The PluginHub-SE2 repository version that was downloaded, so the local
+* The Pulsar Hub repository version that was downloaded, so the local
   clone can be refreshed when the upstream repo changes.
-* Each plugin listed in PluginHub-SE2 along with both the commit hash
-  registered in the PluginHub XML (`registered_commit`) and the commit
+* Each plugin listed in Pulsar Hub along with both the commit hash
+  registered in the Pulsar Hub XML (`registered_commit`) and the commit
   hash that was actually cloned (or, as a per-plugin fallback, unzipped)
   locally (`downloaded_commit`).
   The two may diverge if the XML was updated upstream after the local
@@ -15,7 +15,7 @@ The registry lives next to the PluginHub-SE2 clone and the Sources folder
   is out of date.
 * The plugins whose source code has been indexed by index_plugin_code.py
   (`indexed_plugins`) and the full catalog of plugins available from the
-  PluginHub-SE2 XML files (`available_plugins`).
+  Pulsar Hub XML files (`available_plugins`).
 
 The registry is intentionally JSON with stable keys so it is easy to
 inspect by hand and diff in version control if users commit it.
@@ -78,7 +78,7 @@ def update_pluginhub(
     method: str,
     local_path: Optional[str] = None,
 ) -> None:
-    """Record the PluginHub-SE2 version that is present locally."""
+    """Record the Pulsar Hub version that is present locally."""
     registry = load_registry()
     registry["pluginhub"] = {
         "repo_url": repo_url,
@@ -126,7 +126,7 @@ def update_indexer_state(
     available_plugins: List[dict],
 ) -> None:
     """Record the latest indexer output (which plugins were indexed and the
-    full PluginHub-SE2 catalog) into the registry."""
+    full Pulsar Hub catalog) into the registry."""
     registry = load_registry()
     registry["indexed_plugins"] = list(indexed_plugins)
     registry["available_plugins"] = list(available_plugins)

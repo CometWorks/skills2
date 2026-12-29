@@ -6,13 +6,13 @@ Search plugin code using `uv run search_plugin_code.py` from this skill folder.
 
 ## Prerequisites
 
-### 1. Update PluginHub-SE2 (optional but recommended)
+### 1. Update Pulsar Hub (optional but recommended)
 
 ```cmd
 uv run download_pluginhub.py
 ```
 
-This downloads (or updates) the PluginHub-SE2 registry into
+This downloads (or updates) the Pulsar Hub registry into
 `Data\PluginHub-SE2` within the skill directory. It needs `git` on PATH:
 the registry is cloned with `git clone` and refreshed with `git fetch`/`git reset`
 on subsequent runs.
@@ -46,9 +46,9 @@ overridden via the `SE_PLUGIN_DOWNLOAD_FOLDER` environment variable or a
 working directory.
 
 Preparation requires `git` on `PATH`, so each plugin is `git clone`d at the
-commit recorded in its PluginHub XML (detached HEAD). Re-running
+commit recorded in its Pulsar Hub XML (detached HEAD). Re-running
 `download_plugin_source.py` re-clones it when that commit changes. Both the commit
-registered in PluginHub and the commit actually checked out locally are
+registered in Pulsar Hub and the commit actually checked out locally are
 recorded in `plugins.json`.
 
 ### 4. Index Downloaded Plugins
@@ -136,17 +136,17 @@ uv run search_plugin_code.py -i class declaration config
 
 A single `Data\plugins.json` keeps track of plugins, with these top-level keys:
 
-- `pluginhub` — the upstream commit of the PluginHub-SE2 clone (so the copy can
+- `pluginhub` — the upstream commit of the Pulsar Hub clone (so the copy can
   be refreshed when the upstream repo changes).
 - `downloaded_plugins.<repo>` — for each cloned plugin:
-  - `registered_commit` — the commit the PluginHub XML currently points at.
+  - `registered_commit` — the commit the Pulsar Hub XML currently points at.
   - `downloaded_commit` — the commit actually checked out in
     `Sources/<RepoName>`. If the two differ, the local copy is out of date and
     can be re-fetched with `download_plugin_source.py`.
   - `method` — `git` (clone) or `zip` (snapshot).
 - `indexed_plugins` — plugins whose sources were found and indexed by
   `index_plugin_code.py`.
-- `available_plugins` — everything PluginHub-SE2 knows about (parsed from the
+- `available_plugins` — everything Pulsar Hub knows about (parsed from the
   XML files in `Data\PluginHub-SE2\Plugins\`).
 
 ## Workflow

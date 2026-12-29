@@ -8,7 +8,7 @@ license: AGPL-3.0
 
 **Applies only to Space Engineers 2 and its plugin registry, [CometWorks/se2-pulsar-hub](https://github.com/CometWorks/se2-pulsar-hub).**
 
-One PluginHub-SE2 PR URL is the complete input. Do not ask the user for the target repository or commit range; derive them from the changed registry manifest with the supplied script.
+One Pulsar Hub PR URL is the complete input. Do not ask the user for the target repository or commit range; derive them from the changed registry manifest with the supplied script.
 
 The preparation and posting scripts require Python 3.11+, Git, and authenticated GitHub CLI (`gh`). If any is unavailable, report that concrete setup blocker instead of reconstructing review metadata by inference.
 
@@ -18,7 +18,7 @@ Example:
 
 ## Preparation
 
-Read the [PluginHub-SE2 flow](PluginHubFlow.md), then run `scripts/prepare_review.py <PR-URL>`. The script rejects any repository other than `CometWorks/se2-pulsar-hub`, including lookalikes.
+Read the [Pulsar Hub flow](PluginHubFlow.md), then run `scripts/prepare_review.py <PR-URL>`. The script rejects any repository other than `CometWorks/se2-pulsar-hub`, including lookalikes.
 
 It saves exact hub metadata, base/head manifests, resolved source SHAs, a pinned source checkout, either a direct version diff or a full-tree inventory, and a check of every manifest `<Asset>` under `~/.se2-dev/reviews/` by default. Treat `review.json` as authoritative routing data; do not infer or rewrite its repository, review type, or SHA range.
 

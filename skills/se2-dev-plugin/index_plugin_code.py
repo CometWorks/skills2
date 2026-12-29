@@ -12,8 +12,8 @@ The script searches for plugins in the resolved plugin sources directory
 (see plugin_paths.py for resolution logic).
 
 Output is written to `Data/CodeIndex/` within the skill directory, alongside
-the PluginHub-SE2 clone and Sources folder. The list of indexed plugins and
-the full PluginHub-SE2 catalog are stored in `Data/plugins.json` (see
+the Pulsar Hub clone and Sources folder. The list of indexed plugins and
+the full Pulsar Hub catalog are stored in `Data/plugins.json` (see
 plugin_registry.py).
 """
 
@@ -1091,7 +1091,7 @@ def find_local_plugins(plugin_sources_dir: Path) -> List[Dict]:
                     "path": str(item)
                 }
 
-                # Try to find matching PluginHub-SE2 entry
+                # Try to find matching Pulsar Hub entry
                 if plugins_dir.exists():
                     for xml_file in plugins_dir.glob("*.xml"):
                         try:
@@ -1121,7 +1121,7 @@ def find_local_plugins(plugin_sources_dir: Path) -> List[Dict]:
 
 
 def get_available_plugins() -> List[Dict]:
-    """Get all available plugins from PluginHub-SE2 (for reference)"""
+    """Get all available plugins from Pulsar Hub (for reference)"""
     available = []
     plugins_dir = resolve_pluginhub_dir() / "Plugins"
     if not plugins_dir.exists():
@@ -1327,7 +1327,7 @@ class PluginCodeIndexer:
     def write_indices(self, output_dir: Path, plugins: List[Dict]):
         output_dir.mkdir(parents=True, exist_ok=True)
 
-        # Also get available plugins from PluginHub-SE2
+        # Also get available plugins from Pulsar Hub
         available = get_available_plugins()
 
         update_indexer_state(indexed_plugins=plugins, available_plugins=available)

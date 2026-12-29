@@ -1,7 +1,7 @@
 Starting a new plugin project:
 - Use the [client plugin template](https://github.com/CometWorks/client2-plugin-template) ("Use this template" on GitHub), then clone your new repository.
-- Run `setup.py` (requires Python 3.12 or newer) once after cloning. It asks for the plugin name in `CapitalizedWords` format, renames the solution and the PluginHub registration XML, replaces the project GUIDs and detects the game's installation folder.
-- Follow the `TODO` comments in the source files, then fill in the registration XML for the PluginHub-SE2 submission.
+- Run `setup.py` (requires Python 3.12 or newer) once after cloning. It asks for the plugin name in `CapitalizedWords` format, renames the solution and the Pulsar Hub registration XML, replaces the project GUIDs and detects the game's installation folder.
+- Follow the `TODO` comments in the source files, then fill in the registration XML for the Pulsar Hub submission.
 
 Building the project:
 - In production the plugin is built by the Pulsar plugin loader directly on the player's machine.
@@ -32,7 +32,7 @@ Folder structure of a client-only plugin:
 
 Files in the repository root:
 - `<PluginName>.sln`: Solution file, renamed by `setup.py`
-- `<PluginName>.xml`: PluginHub-SE2 registration, renamed by `setup.py`, fill it in before submitting
+- `<PluginName>.xml`: Pulsar Hub registration, renamed by `setup.py`, fill it in before submitting
   - The `<Description>` element is shown in Pulsar's Plugin Details panel, which wraps the text to the panel's width. Indent it along with the surrounding XML: Pulsar left-shifts the text, so the common leading whitespace of the block is not shown. Keep each paragraph on a single line with blank lines between paragraphs, because hard wrapped lines get re-wrapped and render ragged.
 - `Directory.Build.props`: Paths, deployment folder and plugin version (see above)
 - `setup.py`: One time project setup, see above
