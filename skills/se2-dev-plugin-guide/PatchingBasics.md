@@ -13,7 +13,7 @@ Plugins change the game by patching its methods at runtime with [Harmony](https:
   [Krafs Publicizer](https://github.com/krafs/Publicizer) as the template's README describes. Pulsar
   publicizes the same assemblies when it compiles your plugin. Without it use Harmony's `AccessTools`.
 - Use a unique Harmony ID and never call `UnpatchAll()`: it removes other plugins' patches too.
-- Pulsar ships Harmony 2.4.2; don't bundle your own.
+- Pulsar 2.5 ships `Lib.Harmony` `3.0.0-rc.11`. Use that version for local builds and leave Harmony out of the plugin manifest.
 
 Details, step by step, in the `se2-dev-plugin` skill: [Patching.md](../se2-dev-plugin/Patching.md) (prefix and
 postfix), [PatchInjections.md](../se2-dev-plugin/PatchInjections.md) (`__instance`, `__result`, fields),
